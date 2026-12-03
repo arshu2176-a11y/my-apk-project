@@ -11,21 +11,43 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+      
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.2'
+          
+      - name: Fix Project Structure (Auto)
+        run: |
+          mkdir -p app/src/main/java/com/dragon/fireoverlay
+          mkdir -p app/src/main/res/values
+          
+          # Saari java files ko sahi folder mein bhejna
+          mv *.java app/src/main/java/com/dragon/fireoverlay/ 2>/dev/null || true
+          
+          # Manifest ko sahi jagah bhejna
+          mv AndroidManifest.xml app/src/main/ 2>/dev/null || true
+          
+          # Logo aur res files ko sahi jagah bhejna
+          mv dragon_logo.png app/src/main/res/ 2>/dev/null || true
+          
+          # Ek basic strings.xml create karna (bina iske APK nahi banta)
+          echo '<resources><string name="app_name">DragonKing</string></resources>' > app/src/main/res/values/strings.xml
+          
+          # Root build.gradle ko app folder mein copy karna
+          cp build.gradle app/
+          
+          # Root settings.gradle ko update karna
+          echo 'rootProject.name = "DragonFireOverlay"' > settings.gradle
+          echo 'include ":app"' >> settings.gradle
+          
       - name: Build debug APK
-        working-directory: .
-        run: gradle --no-daemon assembleDebug
+        run: cd app && gradle assembleDebug --no-daemon
+        
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Dragon-King-debug-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
