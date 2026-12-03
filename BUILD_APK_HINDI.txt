@@ -1,0 +1,12 @@
+DRAGON KING APK - FREE BUILD STEPS
+
+1. GitHub par free account se sign in karein.
+2. New repository banayein (naam: Dragon-King-FX). Public ya Private dono chalega.
+3. Is ZIP ko extract karein. Dragon_Fire_Overlay folder ke ANDAR ki sab files/folders repository ke root mein upload karein. Dhyan rahe app/, gradle/, .github/, build.gradle aur settings.gradle seedhe root mein hon.
+4. GitHub repository mein Actions tab kholein. Agar prompt aaye to workflows allow karein.
+5. 'Build Dragon King APK' workflow select karke 'Run workflow' dabayein.
+6. Build successful hone par workflow run ke neeche Artifacts mein 'Dragon-King-debug-APK' download karein. ZIP ke andar app-debug.apk hoga.
+
+Build free GitHub Actions minutes par depend karta hai. Koi paid app install karna zaroori nahi.
+
+Note: Yeh project visual floating overlay/effects ke liye hai. Ismein auto-aim, game-control, bypass ya cheating functionality nahi hai. Debug APK test build hota hai.
