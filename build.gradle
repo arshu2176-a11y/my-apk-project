@@ -13,15 +13,6 @@ apply plugin: 'com.android.application'
 android {
     namespace 'com.dragon.fireoverlay'
     compileSdk 34
-
-    sourceSets {
-        main {
-            manifest.srcFile 'AndroidManifest.xml'
-            java.srcDirs = ['.']
-            res.srcDirs = ['.']
-        }
-    }
-
     defaultConfig {
         applicationId "com.dragon.fireoverlay"
         minSdk 24
