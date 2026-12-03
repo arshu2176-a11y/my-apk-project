@@ -17,28 +17,49 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
           
-      - name: Fix Project Structure (Auto)
+      - name: Fix Project Structure & Generate Missing Files
         run: |
           mkdir -p app/src/main/java/com/dragon/fireoverlay
           mkdir -p app/src/main/res/values
+          mkdir -p app/src/main/res/drawable
           
-          # Saari java files ko sahi folder mein bhejna
-          mv *.java app/src/main/java/com/dragon/fireoverlay/ 2>/dev/null || true
+          mv *.java app/src/main/java/com/dragon/fireoverlay/ || true
+          mv AndroidManifest.xml app/src/main/ || true
+          mv dragon_logo.png app/src/main/res/drawable/ || true
           
-          # Manifest ko sahi jagah bhejna
-          mv AndroidManifest.xml app/src/main/ 2>/dev/null || true
+          echo '<resources><string name="app_name">DragonOverlay</string></resources>' > app/src/main/res/values/strings.xml
           
-          # Logo aur res files ko sahi jagah bhejna
-          mv dragon_logo.png app/src/main/res/ 2>/dev/null || true
+          cat > app/build.gradle << 'EOF'
+          apply plugin: 'com.android.application'
+          android {
+              namespace 'com.dragon.fireoverlay'
+              compileSdk 34
+              defaultConfig {
+                  applicationId "com.dragon.fireoverlay"
+                  minSdk 24
+                  targetSdk 34
+                  versionCode 1
+                  versionName "1.0"
+              }
+          }
+          EOF
           
-          # Ek basic strings.xml create karna (bina iske APK nahi banta)
-          echo '<resources><string name="app_name">DragonKing</string></resources>' > app/src/main/res/values/strings.xml
+          cat > build.gradle << 'EOF'
+          buildscript {
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+              dependencies {
+                  classpath 'com.android.tools.build:gradle:8.2.0'
+              }
+          }
+          EOF
           
-          # Root build.gradle ko app folder mein copy karna
-          cp build.gradle app/
-          
-          # Root settings.gradle ko update karna
           echo 'rootProject.name = "DragonFireOverlay"' > settings.gradle
           echo 'include ":app"' >> settings.gradle
           
